@@ -1,0 +1,9 @@
+.logo, .footerLogo { display: block; width: 84px; }
+.logo > svg, .footerLogo > svg { display: block; width: 100%; height: auto; filter: brightness(0); }
+.logo > img, .footerLogo > img { display: block; width: 100%; max-height: 75px; object-fit: contain; }
+.footerLogo > img { filter: brightness(0) invert(1); }
+.footerLogo > svg { filter: brightness(0) invert(1); }
+.footerLogo { width: 108px; }
+@media (max-width: 760px) {
+  .logo { width: 69px; }
+}

@@ -1,0 +1,13 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+.env*
+!.env.example
+.wrangler/
+.open-next/
+
+# Documentación privada del proyecto y reglas locales de agentes.
+documentos/
+*.md

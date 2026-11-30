@@ -1,0 +1,48 @@
+// Requires a local isolated D1/R2 state populated by the catalog importer.
+const assert = require('node:assert/strict')
+const crypto = require('node:crypto')
+const base = new URL(process.env.TEST_BASE_URL || 'http://127.0.0.1:3115')
+if (!['localhost', '127.0.0.1', '::1'].includes(base.hostname)) throw new Error('La prueba solo admite un servidor local aislado.')
+async function get(path, options = {}) {
+  const r = await fetch(new URL(path, base), options)
+  return { response: r, text: await r.text(), cookie: r.headers.get('set-cookie')?.split(';')[0] }
+}
+async function main() {
+  let r = await get('/catalogo?categoria=impresoras&tecnologia=dtf')
+  assert.equal(r.response.status, 200)
+  assert.ok(r.text.includes('ERKO EK-6002 TX PLUS'))
+  assert.ok(!r.text.includes('ERKO EK-9060'), 'El filtro DTF no debe mostrar la impresora UV')
+  r = await get('/productos/erko-ek-6002-tx-plus')
+  assert.equal(r.response.status, 200)
+  assert.ok(r.text.includes('Consultar disponibilidad'))
+  assert.ok(r.text.includes('/api/media/file/'), 'La imagen debe provenir de Payload')
+  const first = await get('/api/users/first-register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: `test-${crypto.randomBytes(6).toString('hex')}@example.invalid`, password: crypto.randomBytes(20).toString('hex') }) })
+  assert.equal(first.response.status, 200, 'La prueba necesita una base aislada sin usuarios')
+  const cookie = first.cookie
+  r = await get('/api/products?where[slug][equals]=erko-ek-6002-tx-plus')
+  const id = JSON.parse(r.text).docs[0].id
+  const patch = (data) => get(`/api/products/${id}`, { method: 'PATCH', headers: { 'content-type': 'application/json', cookie }, body: JSON.stringify(data) })
+  r = await patch({ code: 'PRUEBA-2026', stock: 4 })
+  assert.equal(r.response.status, 200)
+  r = await get('/productos/erko-ek-6002-tx-plus')
+  assert.ok(r.text.includes('PRUEBA-2026') && r.text.includes('En stock: 4 unidades'))
+  assert.ok(r.text.includes('wa.me/51930285016') && r.text.includes('C%C3%B3digo%3A%20PRUEBA-2026'), 'WhatsApp debe incluir el código')
+  r = await get('/catalogo?categoria=impresoras&tecnologia=dtf')
+  assert.ok(r.text.includes('En stock: 4 unidades'))
+  r = await get('/')
+  assert.ok(r.text.includes('PRUEBA-2026'), 'El inicio debe recibir el producto actualizado')
+  r = await patch({ stock: 0 })
+  assert.equal(r.response.status, 200)
+  r = await get('/productos/erko-ek-6002-tx-plus')
+  assert.ok(r.text.includes('Agotado'))
+  r = await patch({ archived: true })
+  assert.equal(r.response.status, 200)
+  r = await get('/productos/erko-ek-6002-tx-plus')
+  assert.equal(r.response.status, 404, 'La ficha oculta no debe ser pública')
+  r = await get('/catalogo?categoria=impresoras&tecnologia=dtf')
+  assert.ok(!r.text.includes('ERKO EK-6002 TX PLUS'), 'El catálogo no debe mostrar productos ocultos')
+  r = await get('/')
+  assert.ok(!r.text.includes('ERKO EK-6002 TX PLUS'), 'El inicio no debe mostrar productos ocultos')
+  console.log('Inicio, filtros, ficha, stock, WhatsApp y productos ocultos: correctos.')
+}
+main().catch(error => { console.error(error.message); process.exitCode = 1 })

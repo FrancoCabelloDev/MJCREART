@@ -1,0 +1,37 @@
+.utility { background: #121212; color: white; text-align: center; padding: 9px; font-size: 12px; font-weight: 540; }
+.utility span { margin: 0 8px; }
+.header { min-height: 100px; background: white; border-radius: 55px 55px 0 0; display: flex; align-items: center; justify-content: space-between; padding: 8px max(5%, calc((100% - 1450px) / 2)); gap: 25px; position: relative; }
+.header::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 55px; background: #121212; }
+.header nav { display: flex; align-items: center; flex-wrap: wrap; gap: 30px; font-size: 14px; font-weight: 550; }
+.actions { display: flex; align-items: center; gap: 10px; }
+.icon { display: grid; place-items: center; position: relative; width: 44px; height: 44px; background: transparent; }
+.count { position: absolute; top: 1px; right: 0; min-width: 18px; height: 18px; display: grid; place-items: center; padding: 0 4px; background: #111; color: white; font-size: 11px; font-weight: 700; border-radius: 50px; }
+.searchDialog { width: min(480px, 92vw); border: 0; border-radius: 20px; padding: 32px; }
+.searchDialog::backdrop { background: #10131399; }
+.favoritesDialog { position: fixed; inset: 12px 12px 12px auto; margin: 0; width: min(520px, calc(100vw - 24px)); max-width: none; height: calc(100dvh - 24px); max-height: none; border: 0; border-radius: 20px; padding: 0; overflow: hidden; }
+.favoritesDialog::backdrop { background: #0007; }
+.favoritesHeader { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; border-bottom: 1px solid #e4e4e6; }
+.favoritesHeader h2 { font-size: 21px; letter-spacing: -.03em; }
+.favoritesContent { overflow-y: auto; max-height: calc(100% - 73px); padding: 12px 24px; }
+.favoriteRow { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid #e4e4e6; }
+.favoritePlaceholder { width: 64px; height: 64px; flex: none; display: grid; place-items: center; background: #f2f2f4; color: #5c626d; font-size: 12px; }
+.favoriteImage { width: 100%; height: 100%; object-fit: contain; }
+.favoriteName { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.productLink { flex: none; padding: 12px 14px; border-radius: 15px; background: #111; color: white; font-size: 12px; font-weight: 600; }
+.removeFavorite { flex: none; width: 26px; height: 26px; border: 1px solid #ddd; border-radius: 50%; background: white; font-size: 17px; }
+.favoritesEmpty { padding: 24px 0; color: #505a68; font-size: 14px; }
+.favoritesEmpty a { display: inline-block; margin-top: 14px; color: #111; text-decoration: underline; }
+.searchDialog h2 { font-size: 24px; margin: 0 40px 24px 0; }
+.close { float: right; background: #eee; border-radius: 50%; width: 36px; height: 36px; font-size: 22px; }
+.searchForm { display: grid; gap: 10px; }
+.searchForm label { font-size: 14px; }
+.searchForm input { min-width: 0; border: 1px solid #999; padding: 13px; border-radius: 8px; }
+.searchForm button { justify-self: start; border-radius: 30px; padding: 12px 24px; color: white; background: #111; }
+@media (max-width: 760px) {
+  .header { min-height: 84px; border-radius: 35px 35px 0 0; padding: 8px 5%; }
+  .header nav { justify-content: end; gap: 10px 16px; font-size: 12px; }
+  .header { gap: 8px; }
+  .actions { gap: 0; }
+  .favoritesContent { padding-inline: 16px; }
+  .favoriteRow { flex-wrap: wrap; }
+}

@@ -1,0 +1,18 @@
+:root {
+  --ink: oklch(0.16 0 0);
+  --muted: oklch(0.42 0.005 210);
+  --surface: oklch(0.96 0.002 210);
+  --white: oklch(1 0 0);
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #09090b; font-family: "Inter Variable", Arial, sans-serif; }
+button, input { font: inherit; }
+button, a { color: inherit; }
+button { cursor: pointer; }
+a { text-decoration: none; }
+button { border: 0; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p { line-height: 1.55; }
+:focus-visible { outline: 3px solid oklch(.65 .14 220); outline-offset: 3px; }
+dialog { color: var(--ink); }

@@ -1,0 +1,27 @@
+.footer { color: white; background: #09090b; padding: 85px max(5%, calc((100% - 1450px) / 2)) 35px; }
+.columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
+.columns h2 { font-size: 17px; font-weight: 650; margin: 0 0 20px; }
+.columns nav, .contact { display: flex; flex-direction: column; align-items: start; gap: 9px; }
+.columns p, .columns a:not(.contactButton) { color: #c5cad3; font-size: 14px; line-height: 1.55; }
+.columns nav h2, .contact h2 { margin-bottom: 12px; }
+.columns a:hover { color: white; text-decoration: underline; text-underline-offset: 3px; }
+.brand p { margin-top: 10px; }
+.brand p:first-of-type { margin-top: 24px; max-width: 28ch; }
+.brand strong { color: white; }
+.contact p { max-width: 30ch; }
+.contactButton { display: inline-flex; align-items: center; gap: 8px; border-radius: 30px; background: white; color: #111; padding: 12px 16px; font-size: 13px; font-weight: 650; margin: 5px 0; }
+.contactButton svg { width: 18px; height: 18px; flex: none; }
+.contact .contactButton:hover { color: #111; background: #e5e5e5; }
+.bottom { border-top: 1px solid #303035; margin-top: 80px; padding-top: 30px; color: #c5cad3; font-size: 13px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.socials { display: flex; flex-wrap: wrap; gap: 8px; }
+.socials a { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #505158; border-radius: 50%; color: white; }
+.socials svg { width: 20px; height: 20px; }
+.socials a:hover { background: white; color: #111; }
+@media (max-width: 760px) {
+  .footer { padding: 55px 5% 100px; }
+  .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+  .bottom { margin-top: 50px; }
+}
+@media (max-width: 400px) {
+  .columns { grid-template-columns: 1fr; }
+}

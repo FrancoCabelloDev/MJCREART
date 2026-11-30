@@ -1,0 +1,50 @@
+.shell { background: #09090b; }
+.main { background: white; border-radius: 0 0 55px 55px; overflow: hidden; }
+.hero { min-height: 325px; display: grid; place-content: center; text-align: center; padding: 60px 5%; background: #f2f2f2; }
+.hero h1 { color: #1c2025; font-size: clamp(42px, 4vw, 60px); line-height: 1.1; letter-spacing: -.04em; }
+.hero p { color: #525b65; font-size: 16px; margin-top: 12px; }
+.content { max-width: 1300px; width: 90%; margin: auto; padding: 48px 0 70px; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: clamp(65px, 8vw, 130px); }
+.stores h2 { font-size: 25px; letter-spacing: -.04em; margin-bottom: 18px; }
+.stores > p, .form > p { font-size: 14px; line-height: 1.6; max-width: 64ch; }
+.locations { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 42px; }
+.location { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; }
+.pin { margin-top: 2px; }
+.location small, .socialLabel { display: block; color: #596675; font-size: 12px; }
+.location h3 { margin: 4px 0 10px; font-size: 16px; letter-spacing: -.02em; }
+.location p, .location a { font-size: 13px; line-height: 1.7; }
+.location a { display: block; }
+.location a:hover, .socialLinks a:hover { text-decoration: underline; }
+.contactInfo { margin-top: 14px; }
+.socialLabel { margin: 44px 0 9px; }
+.socialLinks { display: flex; flex-wrap: wrap; gap: 8px; }
+.socialLinks a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #17191c; color: white; }
+.socialLinks svg { width: 19px; height: 19px; }
+.form { display: grid; gap: 22px; }
+.form > p { margin-bottom: -3px; }
+.formGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.form label { display: grid; gap: 7px; font-size: 12px; color: #222a32; }
+.form input, .form textarea { width: 100%; border: 1px solid #cdd0d5; background: white; border-radius: 14px; padding: 12px 14px; color: #17191c; font: inherit; font-size: 15px; }
+.form input { height: 48px; }
+.form textarea { min-height: 112px; resize: vertical; }
+.form button { justify-self: start; border-radius: 14px; background: #111; color: white; font-size: 13px; font-weight: 650; padding: 17px 26px; }
+.form button:disabled { background: #555; cursor: not-allowed; }
+.form .formNotice { color: #535d69; font-size: 13px; margin-top: -10px; }
+.form .formError { color: #a02727; }
+.honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.benefits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; border-top: 1px solid #dadddf; margin-top: 90px; padding-top: 52px; }
+.benefits h3 { font-size: 14px; margin-bottom: 6px; }
+.benefits p { font-size: 13px; line-height: 1.5; color: #535d69; }
+@media (hover: hover) and (pointer: fine) { .form button:not(:disabled):hover { background: #343434; } }
+@media (prefers-reduced-motion: no-preference) { .form button { transition: transform 150ms cubic-bezier(.23,1,.32,1); } .form button:active { transform: scale(.97); } }
+@media (max-width: 760px) {
+  .main { border-radius: 0 0 35px 35px; }
+  .hero { min-height: 230px; }
+  .columns { grid-template-columns: 1fr; gap: 55px; }
+  .locations { gap: 24px; }
+  .benefits { grid-template-columns: 1fr 1fr; margin-top: 65px; }
+}
+@media (max-width: 450px) {
+  .locations, .formGrid { grid-template-columns: 1fr; }
+  .benefits { gap: 25px; }
+}
