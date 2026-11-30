@@ -8,6 +8,5 @@ next-env.d.ts
 .wrangler/
 .open-next/
 
-# Documentación privada del proyecto y reglas locales de agentes.
-documentos/
-*.md
+# Next.js genera este archivo de instrucciones localmente.
+/AGENTS.md
