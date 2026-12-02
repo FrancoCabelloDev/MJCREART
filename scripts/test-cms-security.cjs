@@ -1,4 +1,4 @@
-// Run only against an isolated local Payload instance with an empty D1 database.
+// Run only against an isolated local Payload instance with an empty PostgreSQL database.
 const fs = require('node:fs')
 const crypto = require('node:crypto')
 const assert = require('node:assert/strict')

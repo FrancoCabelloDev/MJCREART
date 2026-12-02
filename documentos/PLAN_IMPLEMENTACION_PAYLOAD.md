@@ -1,5 +1,7 @@
 # Plan de implementación del backend y CMS de MJ CREART
 
+> Este documento registra la etapa que usó Cloudflare D1. La aplicación actual usa PostgreSQL. La configuración vigente está en [PAYLOAD_DESARROLLO.md](PAYLOAD_DESARROLLO.md).
+
 ## 1. Objetivo y alcance
 
 Integrar Payload CMS al proyecto existente para que el dueño o el personal autorizado pueda administrar el contenido de la web sin modificar código. El sitio conservará el diseño actual; el panel controlará sus contenidos y opciones de publicación. Cambios estructurales de diseño o funciones nuevas requerirán desarrollo adicional.

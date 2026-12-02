@@ -1,4 +1,4 @@
-// Requires a local isolated D1/R2 state populated by the catalog importer.
+// Requires a local isolated PostgreSQL database and R2 state populated by the catalog importer.
 const assert = require('node:assert/strict')
 const crypto = require('node:crypto')
 const base = new URL(process.env.TEST_BASE_URL || 'http://127.0.0.1:3115')

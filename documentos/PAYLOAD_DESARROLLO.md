@@ -1,15 +1,18 @@
-# Prueba técnica de Payload CMS
+# Desarrollo de Payload CMS
 
-Payload está integrado en `/admin` con usuarios, roles, imágenes, catálogo, servicios, datos de empresa y bandeja de consultas. Los 13 productos y los cuatro servicios existentes, junto con sus imágenes, se importaron a D1 y R2 locales. La web consulta los contenidos publicados en Payload.
+Payload está integrado en `/admin` con usuarios, roles, imágenes, catálogo, servicios, datos de empresa y bandeja de consultas. Payload usa PostgreSQL para los datos y R2 para las imágenes. Los importadores locales cargan los 13 productos y los cuatro servicios iniciales. La web consulta los contenidos publicados en Payload.
 
 ## Requisitos
 
 - Node.js `^22.23.5`, `^24.22.3` o `>=26.13.1`, según los requisitos de Payload 3.94.2.
-- Instalar las dependencias con `npm ci`.
-- Copiar `.env.example` a `.env.local` y reemplazar `PAYLOAD_SECRET` por un secreto largo y aleatorio. No compartir ni publicar este archivo.
-- Ejecutar `npm run dev` y abrir `/admin` en el servidor local. El primer usuario creado será administrador. El administrador puede crear cuentas de editor desde «Usuarios».
+- Instalar PostgreSQL 17 y crear una base local vacía con codificación UTF-8 llamada `mjcreart` desde pgAdmin o `createdb`. El rol de Payload necesita permisos para crear y modificar objetos en esa base.
+- Instalar las dependencias con `npm ci`. En PowerShell puedes usar `npm.cmd` si la política bloquea `npm.ps1`.
+- Copiar `.env.example` a `.env.local` si aún no existe. Conserva tu `PAYLOAD_SECRET` si ya lo configuraste y agrega `DATABASE_URL` con el usuario, la contraseña, el puerto y el nombre de tu base. Codifica los caracteres reservados de la contraseña en la URL, por ejemplo `@` como `%40`. Mantén el archivo fuera de Git.
+- Aplicar el esquema con `npm run payload:migrate`. Repite este comando cuando se agreguen migraciones.
+- Ejecutar `npm run payload:import-catalog` y `npm run payload:import-company` para cargar los datos iniciales. Ambos importadores requieren una conexión local.
+- Ejecutar `npm run dev` y abrir `/admin` en el servidor local. El primer usuario creado en esa base será administrador.
 
-En desarrollo, Wrangler simula D1 y R2 localmente y guarda sus datos en `.wrangler/`. Los datos locales no son los de producción. No borrar esa carpeta si se necesitan conservar los datos de prueba.
+Wrangler simula R2 localmente y conserva sus archivos en `.wrangler/`. PostgreSQL conserva los registros en su propio directorio de datos. Si ya se usó D1, sus archivos siguen en `.wrangler/` y las migraciones anteriores están en el historial de Git. Los importadores cargan el contenido inicial. Las cuentas, consultas y ediciones realizadas en D1 requieren un traslado de datos aparte.
 
 ## Roles e imágenes
 
@@ -58,12 +61,6 @@ OpenNext advierte que en Windows puede presentar incompatibilidades; si ocurre, 
 
 ## Antes de producción
 
-`wrangler.jsonc` contiene nombres y un identificador **solo para pruebas locales**. Antes de desplegar hay que crear y vincular recursos D1 y R2 reales, configurar los secretos en Cloudflare, preparar migraciones de base de datos y asegurar la creación del primer administrador. No desplegar con estos valores de ejemplo.
+Sigue la [guía de despliegue en Cloudflare](DEPLOY_CLOUDFLARE.md) para crear los recursos, aplicar las migraciones, cargar el contenido y desplegar. Los comandos locales y los de producción usan archivos de configuración distintos.
 
-La creación inicial del administrador está bloqueada en producción por defecto. Para inicializar una instalación nueva, habilitar temporalmente `ALLOW_FIRST_ADMIN_SETUP=true`, crear la cuenta por un canal controlado, verificar el acceso y retirar la variable inmediatamente. No habilitarlo en una instalación ya inicializada. Si una base existente contiene usuarios anteriores a la incorporación del campo `role`, revisar su asignación antes de usarla; no se cambian roles automáticamente.
-
-Existe una migración inicial generada para el esquema actual, que debe revisarse y aplicarse en un entorno limpio antes de producción. No ejecutar migraciones destructivas sobre datos existentes sin un respaldo y un plan de actualización.
-
-El adaptador de correo de Payload está desactivado de forma explícita: no se entregan enlaces de recuperación ni se registran en consola. La notificación opcional de consultas es una integración independiente con Resend. Configurar y probar los servicios correspondientes antes de ofrecer recuperación de contraseña o notificaciones reales. No se han creado recursos remotos ni publicado el sitio durante esta etapa.
-
-Las pruebas `node scripts/test-cms-security.cjs`, `node scripts/test-catalog.cjs`, `node scripts/test-web-cms.cjs`, `node scripts/test-company.cjs` y `node scripts/test-contact.cjs` se ejecutan únicamente contra un servidor local con una base D1 aislada. Iniciar el servidor con `PAYLOAD_LOCAL_STATE_DIR` apuntando a un directorio temporal separado y, de ser necesario, indicar `TEST_BASE_URL`. Las pruebas de seguridad y contacto requieren una base vacía; las del catálogo y la web requieren importar primero el catálogo. Para la prueba de empresa se deben importar previamente el catálogo y los datos de empresa. Nunca apuntar las pruebas a datos reales: crean usuarios, consultas, modifican contenido y suben archivos de prueba.
+Las pruebas `node scripts/test-cms-security.cjs`, `node scripts/test-catalog.cjs`, `node scripts/test-web-cms.cjs`, `node scripts/test-company.cjs` y `node scripts/test-contact.cjs` se ejecutan únicamente contra un servidor local con una base PostgreSQL de pruebas independiente en `DATABASE_URL`. Aplica las migraciones antes de iniciar el servidor y configura `PAYLOAD_LOCAL_STATE_DIR` con un directorio temporal para los archivos R2 y, de ser necesario, indicar `TEST_BASE_URL`. Las pruebas de seguridad y contacto requieren una base vacía; las del catálogo y la web requieren importar primero el catálogo. Para la prueba de empresa se deben importar previamente el catálogo y los datos de empresa. Nunca apuntar las pruebas a datos reales: crean usuarios, consultas, modifican contenido y suben archivos de prueba.

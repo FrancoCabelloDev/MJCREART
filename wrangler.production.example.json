@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mjcreart",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "REEMPLAZAR_ID_HYPERDRIVE" }],
+  "r2_buckets": [{ "binding": "R2", "bucket_name": "reemplazar-bucket-r2" }],
+  "secrets": { "required": ["PAYLOAD_SECRET"] },
+  "observability": { "enabled": true }
+}

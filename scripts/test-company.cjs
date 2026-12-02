@@ -1,4 +1,4 @@
-// Run only against an isolated local D1/R2 state with both import scripts applied.
+// Run only against an isolated local PostgreSQL database and R2 state with both import scripts applied.
 const assert = require('node:assert/strict')
 const crypto = require('node:crypto')
 const base = new URL(process.env.TEST_BASE_URL || 'http://127.0.0.1:3116')

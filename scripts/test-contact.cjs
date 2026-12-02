@@ -1,4 +1,4 @@
-// Run only against an isolated local instance with an empty D1 database and no email configuration.
+// Run only against an isolated local instance with an empty PostgreSQL database and no email configuration.
 const assert = require('node:assert/strict')
 const crypto = require('node:crypto')
 const base = new URL(process.env.TEST_BASE_URL || 'http://127.0.0.1:3118')

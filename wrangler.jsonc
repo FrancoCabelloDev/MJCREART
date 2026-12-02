@@ -10,13 +10,7 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
-  "d1_databases": [
-    {
-      "binding": "D1",
-      "database_name": "mjcreart-local",
-      "database_id": "00000000-0000-0000-0000-000000000001"
-    }
-  ],
+  // Configuración local. Prepara producción a partir de wrangler.production.example.json.
   "r2_buckets": [
     {
       "binding": "R2",

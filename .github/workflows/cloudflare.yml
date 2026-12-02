@@ -1,0 +1,68 @@
+name: Cloudflare Workers
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Publicar el Worker de producción
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - run: npm ci
+      - name: Comprobar el paquete sin publicar
+        if: ${{ !inputs.deploy }}
+        run: npm run cloudflare:check
+      - name: Desplegar producción
+        if: ${{ inputs.deploy }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_WORKER_NAME: ${{ vars.CLOUDFLARE_WORKER_NAME }}
+          CLOUDFLARE_R2_BUCKET: ${{ vars.CLOUDFLARE_R2_BUCKET }}
+          CLOUDFLARE_HYPERDRIVE_ID: ${{ vars.CLOUDFLARE_HYPERDRIVE_ID }}
+          PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          CONTACT_EMAIL_FROM: ${{ vars.CONTACT_EMAIL_FROM }}
+        run: |
+          if [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "Selecciona la rama main para publicar producción."
+            exit 1
+          fi
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs'
+
+          const env = process.env
+          for (const name of ['CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_API_TOKEN', 'CLOUDFLARE_R2_BUCKET', 'CLOUDFLARE_HYPERDRIVE_ID', 'PAYLOAD_SECRET']) {
+            if (!env[name]) throw new Error('Falta configurar ' + name + ' en GitHub Actions.')
+          }
+
+          const config = JSON.parse(readFileSync('wrangler.production.example.json', 'utf8'))
+          config.name = env.CLOUDFLARE_WORKER_NAME || config.name
+          config.account_id = env.CLOUDFLARE_ACCOUNT_ID
+          config.r2_buckets[0].bucket_name = env.CLOUDFLARE_R2_BUCKET
+          config.hyperdrive[0].id = env.CLOUDFLARE_HYPERDRIVE_ID
+          writeFileSync('wrangler.production.json', JSON.stringify(config))
+
+          const values = Object.entries({
+            PAYLOAD_SECRET: env.PAYLOAD_SECRET,
+            RESEND_API_KEY: env.RESEND_API_KEY,
+            CONTACT_EMAIL_FROM: env.CONTACT_EMAIL_FROM,
+          }).filter(([, value]) => value)
+          writeFileSync('.env.worker', values.map(([name, value]) => name + '=' + JSON.stringify(value)).join('\n') + '\n', { mode: 0o600 })
+          NODE
+          npm run cloudflare:deploy

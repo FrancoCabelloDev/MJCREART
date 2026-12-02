@@ -1,4 +1,4 @@
-// Requires an isolated local D1/R2 state imported with scripts/import-catalog.ts.
+// Requires an isolated local PostgreSQL database and R2 state imported with scripts/import-catalog.ts.
 const assert = require('node:assert/strict')
 const crypto = require('node:crypto')
 const base = new URL(process.env.TEST_BASE_URL || 'http://127.0.0.1:3114')
